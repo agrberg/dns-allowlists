@@ -1,0 +1,22 @@
+# New Relic web UI (US region)
+#
+# Lets you sign in and use the New Relic dashboard while a blocklist keeps
+# blocking New Relic's telemetry and browser-agent hosts.
+#
+# Verified 2026-11-25 against Hagezi Pro on OpenWrt adblock 4.5.9 (dnsmasq, tld
+# enabled). Sign-in, logs, NRQL charts and account pages load with only these
+# entries allowed.
+#
+# service.newrelic.com covers its subdomains (for example user-graphql,
+# account-information and chartdata).
+#
+# Not listed on purpose, so they stay blocked: js-agent.newrelic.com and
+# bam.nr-data.net (browser agent and browser telemetry).
+#
+# Not tested: EU region hosts such as one.eu.newrelic.com.
+
+api.newrelic.com
+docs.newrelic.com
+login.newrelic.com
+one.newrelic.com
+service.newrelic.com

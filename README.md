@@ -1,0 +1,37 @@
+# dns-allowlists
+
+Small per-service DNS allowlists for people who run an aggressive blocklist and still need a specific service to work.
+
+A broad list such as Hagezi Pro blocks whole vendor domains because they carry telemetry. That is the right default, until you need to sign in to one of those vendors. Each file here lists only the hostnames one service needs for its logged-in web interface, and leaves the telemetry and browser-agent hosts blocked.
+
+## Lists
+
+| File | Service | Verified against |
+|---|---|---|
+| [`lists/newrelic.txt`](lists/newrelic.txt) | New Relic web UI (US region) | Hagezi Pro, OpenWrt adblock 4.5.9 |
+
+## Format
+
+- One domain per line.
+- Lines that start with `#` are comments. Everything after the first whitespace on a line is ignored.
+- Each file starts with a comment header: what it unlocks, the date and setup it was verified against, what is left out on purpose, and what was not tested.
+
+## Using a list
+
+Copy the entries into your resolver's allowlist.
+
+- **OpenWrt adblock:** append the entries to `/etc/adblock/adblock.allowlist`, then reload adblock. adblock reads only this local file, so it cannot subscribe to a URL. With `tld` enabled, an allowlisted domain also covers its subdomains, and an entry can be allowed even when its parent domain is blocked.
+- **Other resolvers:** check whether your allowlist entries match subdomains. Some tools match the exact name only.
+
+After adding a list, confirm that the service works and that the hosts you left out are still blocked.
+
+## Adding a service
+
+1. Open the service with your blocklist active and note the hostnames that fail to load, using your browser's developer tools.
+2. Allow them one at a time, and prefer specific hostnames over a whole parent domain.
+3. Check that the telemetry hosts you did not allow are still blocked.
+4. Add `lists/<service>.txt` with the comment header described above, then open a pull request.
+
+## License
+
+[CC0 1.0](LICENSE). Copy, adapt and redistribute the lists freely.
