@@ -3,10 +3,9 @@
 # Lets you sign in and use the Clarity dashboard (projects, recordings,
 # heatmaps, settings) while a blocklist keeps blocking Clarity's tracking.
 #
-# Checked 2026-12-15 against the Hagezi Pro wildcard list (version
-# 2026.1215.0749.50) and the live dashboard code. Every other host that the
-# dashboard loads is not on that list. Not yet confirmed in a browser on
-# OpenWrt adblock.
+# Verified 2026-12-15 against Hagezi Pro on OpenWrt Adblock Fast. Admin access
+# works with only this entry allowed. Every other host that the dashboard loads
+# is not on the Hagezi Pro wildcard list (version 2026.1215.0749.50).
 #
 # clarity.microsoft.com covers its subdomains (for example
 # shop-integration.clarity.microsoft.com for the Shopify app).
