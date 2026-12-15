@@ -8,6 +8,7 @@ A broad list such as Hagezi Pro blocks whole vendor domains because they carry t
 
 | File | Service | Verified against |
 |---|---|---|
+| [`lists/clarity.txt`](lists/clarity.txt) | Microsoft Clarity dashboard | Hagezi Pro list contents (not yet tested on a router) |
 | [`lists/newrelic.txt`](lists/newrelic.txt) | New Relic web UI (US region) | Hagezi Pro, OpenWrt adblock 4.5.9 |
 
 ## Format
