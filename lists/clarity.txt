@@ -1,0 +1,21 @@
+# Microsoft Clarity dashboard
+#
+# Lets you sign in and use the Clarity dashboard (projects, recordings,
+# heatmaps, settings) while a blocklist keeps blocking Clarity's tracking.
+#
+# Verified 2026-12-15 against Hagezi Pro on OpenWrt Adblock Fast. Admin access
+# works with only this entry allowed. Every other host that the dashboard loads
+# is not on the Hagezi Pro wildcard list (version 2026.1215.0749.50).
+#
+# clarity.microsoft.com covers its subdomains (for example
+# shop-integration.clarity.microsoft.com for the Shopify app).
+#
+# Not listed on purpose, so they stay blocked: clarity.ms and all its hosts.
+# They are the tracking tag (www.clarity.ms, scripts.clarity.ms) and the data
+# upload hosts (n.clarity.ms, c.clarity.ms). The dashboard loads the tag for its
+# own usage tracking and works without it.
+#
+# Not tested: Brand Agents previews. They load from
+# adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net, which Hagezi Pro blocks.
+
+clarity.microsoft.com
