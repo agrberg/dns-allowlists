@@ -22,6 +22,7 @@ A broad list such as Hagezi Pro blocks whole vendor domains because they carry t
 Copy the entries into your resolver's allowlist.
 
 - **OpenWrt adblock:** append the entries to `/etc/adblock/adblock.allowlist`, then reload adblock. adblock reads only this local file, so it cannot subscribe to a URL. With `tld` enabled, an allowlisted domain also covers its subdomains, and an entry can be allowed even when its parent domain is blocked.
+- **OpenWrt Adblock Fast:** it does not read `/etc/adblock/adblock.allowlist`. Add each entry under **Allowed Domains** on the AdBlock-Fast page in LuCI, or run `/etc/init.d/adblock-fast allow <domain>` for each one. An allowed domain is removed from the combined blocklist together with its subdomains, and the change persists across list refreshes.
 - **Other resolvers:** check whether your allowlist entries match subdomains. Some tools match the exact name only.
 
 After adding a list, confirm that the service works and that the hosts you left out are still blocked.
