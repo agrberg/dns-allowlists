@@ -11,6 +11,14 @@ A broad list such as Hagezi Pro blocks whole vendor domains because they carry t
 | [`lists/clarity.txt`](lists/clarity.txt) | Microsoft Clarity dashboard | Hagezi Pro, OpenWrt Adblock Fast |
 | [`lists/newrelic.txt`](lists/newrelic.txt) | New Relic web UI (US region) | Hagezi Pro, OpenWrt adblock 4.5.9 |
 
+## Blocklists
+
+Files in `blocklists/` do the opposite of the files in `lists/`. They hold extra hosts to block on top of a broad blocklist. Add them to your blocker's custom blocklist, for example **Blocked Domains** on the AdBlock-Fast page in LuCI. Do not load them as an allowlist.
+
+| File | Contents |
+|---|---|
+| [`blocklists/extra-ad-hosts.txt`](blocklists/extra-ad-hosts.txt) | Five ad and tracking hosts |
+
 ## Format
 
 - One domain per line.
