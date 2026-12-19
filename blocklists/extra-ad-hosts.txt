@@ -1,0 +1,16 @@
+# Extra ad and tracking hosts
+#
+# Hosts that a broad blocklist did not block in the author's setup, added to a
+# custom blocklist on OpenWrt adblock and on OpenWrt Adblock Fast.
+#
+# Added 2026-12-18. Not tested: whether each entry blocks any traffic. A DNS
+# blocker filters the name that a client asks for. It does not filter names
+# inside the answer chain, so an entry that is only a CNAME target (an alias
+# destination) can have no effect. nexverse.akadns.net and
+# w-inmobi-comtm.trafficmanager.net can be this kind of entry.
+
+adsafeprotected.com
+eqtv.io
+nexverse.akadns.net
+vop.sundaysky.com
+w-inmobi-comtm.trafficmanager.net
