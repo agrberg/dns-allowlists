@@ -7,6 +7,11 @@
 # works with only this entry allowed. Every other host that the dashboard loads
 # is not on the Hagezi Pro wildcard list (version 2026.1215.0749.50).
 #
+# Verified 2026-12-18 at the DNS level, with this file loaded from its raw URL
+# on OpenWrt Adblock Fast 1.2.4 and on OpenWrt adblock 4.5.11 (dnsmasq). With
+# either blocker, clarity.microsoft.com resolves and n.clarity.ms and
+# c.clarity.ms stay blocked.
+#
 # clarity.microsoft.com covers its subdomains (for example
 # shop-integration.clarity.microsoft.com for the Shopify app).
 #

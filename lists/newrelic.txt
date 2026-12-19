@@ -7,6 +7,11 @@
 # enabled). Sign-in, logs, NRQL charts and account pages load with only these
 # entries allowed.
 #
+# Verified 2026-12-18 at the DNS level, with this file loaded from its raw URL
+# on OpenWrt Adblock Fast 1.2.4 and on OpenWrt adblock 4.5.11 (dnsmasq). With
+# either blocker, all five entries resolve, and js-agent.newrelic.com and
+# bam.nr-data.net stay blocked.
+#
 # service.newrelic.com covers its subdomains (for example user-graphql,
 # account-information and chartdata).
 #
