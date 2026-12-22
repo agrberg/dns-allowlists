@@ -8,8 +8,8 @@ A broad list such as Hagezi Pro blocks whole vendor domains because they carry t
 
 | File | Service | Verified against |
 |---|---|---|
-| [`lists/clarity.txt`](lists/clarity.txt) | Microsoft Clarity dashboard | Hagezi Pro, OpenWrt Adblock Fast |
-| [`lists/newrelic.txt`](lists/newrelic.txt) | New Relic web UI (US region) | Hagezi Pro, OpenWrt adblock 4.5.9 |
+| [`lists/clarity.txt`](lists/clarity.txt) | Microsoft Clarity dashboard | Hagezi Pro, OpenWrt Adblock Fast and adblock 4.5.11 |
+| [`lists/newrelic.txt`](lists/newrelic.txt) | New Relic web UI (US region) | Hagezi Pro, OpenWrt adblock 4.5.9 and 4.5.11, Adblock Fast |
 
 ## Blocklists
 
@@ -29,8 +29,9 @@ Files in `blocklists/` do the opposite of the files in `lists/`. They hold extra
 
 Copy the entries into your resolver's allowlist.
 
-- **OpenWrt adblock:** append the entries to `/etc/adblock/adblock.allowlist`, then reload adblock. adblock reads only this local file, so it cannot subscribe to a URL. With `tld` enabled, an allowlisted domain also covers its subdomains, and an entry can be allowed even when its parent domain is blocked.
-- **OpenWrt Adblock Fast:** it does not read `/etc/adblock/adblock.allowlist`. Add each entry under **Allowed Domains** on the AdBlock-Fast page in LuCI, or run `/etc/init.d/adblock-fast allow <domain>` for each one. An allowed domain is removed from the combined blocklist together with its subdomains, and the change persists across list refreshes.
+- **OpenWrt adblock 4.5.11 or later:** add the raw URL of a list to the `adb_allowurl` list in `/etc/config/adblock`, for example `https://raw.githubusercontent.com/agrberg/dns-allowlists/main/lists/clarity.txt`, then run `/etc/init.d/adblock restart`. adblock downloads the list at each load. The load fails with `preparation of '<feed>' failed, rc: 2` when `/usr/bin/sort` is the BusyBox applet, because adblock passes GNU `sort` options. Install `coreutils-sort` and point `/usr/bin/sort` to `/usr/libexec/sort-coreutils`.
+- **OpenWrt adblock 4.5.9:** append the entries to `/etc/adblock/adblock.allowlist`, then reload adblock. This version reads only this local file. With `tld` enabled, an allowlisted domain also covers its subdomains, and an entry can be allowed even when its parent domain is blocked.
+- **OpenWrt Adblock Fast:** it does not read `/etc/adblock/adblock.allowlist`. Add the raw URL of a list as a file URL with the action `allow`, which is an `adblock-fast.@file_url` section in `/etc/config/adblock-fast`. Adblock Fast downloads the list at each refresh. You can also add single entries under **Allowed Domains** on the AdBlock-Fast page in LuCI, or run `/etc/init.d/adblock-fast allow <domain>` for each one. An allowed domain is removed from the combined blocklist together with its subdomains, and the change persists across list refreshes.
 - **Other resolvers:** check whether your allowlist entries match subdomains. Some tools match the exact name only.
 
 After adding a list, confirm that the service works and that the hosts you left out are still blocked.
